@@ -1,7 +1,7 @@
 # star-swarm-simulation
 ### Star Swarm is as high performance astrophysical simulation built for the GPU with Python and NVIDIA Warp.
 
-[video]
+![The Star Swarm](<media/Sequence  1.gif>)
 
 ### Some goals of this project include:
 1. Learn high performance real time GPU computing
@@ -15,7 +15,7 @@ The Verlet integration is neat because it is a multi step calculation which invo
 
 This provides a more predictable behavior and conserves energy in the system.
 
-[Velocity Verlet Image]
+![The Velocity Verlet Equation](media/VelocityVerletIntegration.png)
 
 As IRL, each star in the simulation is affected by the gravity of every other star in the "universe". 
 
@@ -40,7 +40,7 @@ The smaller planets move faster under the influence of gravity from other stars.
 
 The "core" of the simulation is a cluster of thousands of stars tightly packed that are rapidly orbiting and shuffling around eachother due to the immense gravitational forces.
 
-[Globular Cluster Image]
+![An image of a Globular Cluster](media/M13-Globular-Cluster.png)
 
 ### NVIDIA Warp
 The simulation is written in Python with the Warp library from NVIDIA. This gives me as a developer very low level access to the raw computational power of the GPU but at the high level of Python - best of both worlds!
@@ -48,9 +48,11 @@ The simulation is written in Python with the Warp library from NVIDIA. This give
 The repetitive calculations done every frame of the simulation are done in parallelized kernels - Warp handles this automatically - where thousands of threads are spun up to calculate the positions, velocities, and accelerations of every star.
 
 ### Performance Considerations
-As mentioned previously, this simulation is running brute force at O(N^2) time complexity. With an average computer we can still do some pretty cool simulations at 10,000 stars. But if we wanted to really turn up the heat to do 1,000,000 stars, the metal would surely melt under the mind boggling billions of calculations that would have to be done every frame.
+As mentioned previously, this simulation is running a brute force algorithm at O(N^2) time complexity. With an average computer we can still do some pretty cool simulations at 10,000 stars. But if we wanted to really turn up the heat to do 1,000,000 stars, the metal would surely melt under the mind boggling billions of calculations that would have to be done every frame.
 
-[Net Sum Accleration Image]
+The reason this equation is so computationally expensive is because it must be executed for each star in relation to *every other star* in the galaxy, no matter the distance. So, even extremely far away stars whose gravitational pull is quite small to be negligible, the force of its gravitational attraction is still being calculated.
+
+![Net Gravitational Force Calculation](media/NetAcceleration.png)
 
 The next phase of this project to increase the speed and flexibility significantly would be to implement a Barnes-Hut algorithm which would reduce the complexity to O(n log n).
 
